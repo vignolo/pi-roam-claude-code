@@ -1,28 +1,19 @@
-# Claude Code CLI
+# Claude Code CLI Provider for Pi Roam
 
-Use your local [Claude Code](https://code.claude.com/) installation as a model provider in [Pi Roam](https://pi.dev/roam). **Roam runs the agent. Claude Code talks to the model.**
+Use your existing [Claude Code](https://code.claude.com/) installation as a model provider in [Pi Roam](https://pi.dev/roam).
+
+A community port of [Earendil’s `pi-claude-code` extension](https://github.com/earendil-works/pi-claude-code), bringing the same CLI-based integration to Pi Roam.
 
 ## Why this plugin?
 
 I wanted to use Claude in Roam without asking a third-party app to sign in to my Claude account or manage my subscription tokens. [Anthropic’s credential rules](https://code.claude.com/docs/en/legal-and-compliance#authentication-and-credential-use) distinguish signing in to Claude Code yourself from a third-party app offering Claude.ai login or routing requests through a subscriber’s account for other users.
 
-This port of [Earendil’s terminal extension](https://github.com/earendil-works/pi-claude-code) leaves sign-in and token refresh to the official CLI. It runs `claude -p` with Roam’s system prompt and structured conversation history. Roam still handles tool execution, approvals and compaction.
+The plugin leaves sign-in and token refresh to the official CLI. It runs `claude -p` with Roam’s system prompt and structured conversation history. Roam still handles tool execution, approvals and compaction.
 
 The plugin’s [local relay](ARCHITECTURE.md#local-turn-relay) processes authenticated requests in memory, including authorization headers. Using the CLI does **not** make this plugin an Anthropic-approved integration or exempt it from Anthropic’s policies. Use your own login, not a shared subscription.
 
 > [!WARNING]
 > **Experimental · Usage credits may apply.** The CLI login and model list do not guarantee subscription billing. The plugin stops when the CLI reports overage, but that report can arrive **after** a charge or not at all. Check [Claude usage settings](https://claude.ai/settings/usage) before testing and disable extra usage if you don’t want to spend credits. Roam’s cost estimate is not a bill.
-
-## How the providers differ
-
-| | Roam’s built-in Anthropic OAuth | [EstebanForge’s Claude ACP provider](https://www.npmjs.com/package/@estebanforge/pi-roam-claude-provider) | This plugin |
-| --- | --- | --- | --- |
-| Sign-in | Roam manages OAuth | Adapter uses the Claude Code login | Local Claude Code CLI manages login |
-| Model requests | Roam calls Anthropic directly | ACP adapter → Claude Agent SDK | `claude -p` → local relay → Anthropic |
-| Prompt and history | Roam sends structured messages | Adapter maintains a session; on reconstruction, Roam’s prompt and history become one text message | Roam supplies the CLI system prompt and replays structured messages |
-| Tool calls | Roam executes API tool calls | SDK requests tools through an MCP bridge; Roam executes them | CLI sees an inert MCP tool list; only Roam executes calls |
-
-This comparison covers Pi Roam 1.12.0, EstebanForge’s provider 0.1.6 with ACP core 0.1.3, and this plugin 0.1.0. It describes how requests are handled, not how Anthropic bills them.
 
 ## Install from GitHub
 
