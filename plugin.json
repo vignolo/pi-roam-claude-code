@@ -1,0 +1,8 @@
+{
+  "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+  "name": "vignolo.claudecli",
+  "version": "0.1.0",
+  "title": "Claude Code CLI",
+  "description": "Use the local Claude Code CLI with Roam's prompt, tools and conversation history. Experimental; usage credits may apply.",
+  "icon": "terminal"
+}

@@ -1,0 +1,12 @@
+node_modules/
+.dev
+.env
+.env.*
+*.log
+*.tgz
+*.pem
+*.key
+.DS_Store
+coverage/
+.claude/
+.pi/
